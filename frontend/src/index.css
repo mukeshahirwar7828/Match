@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, #2d0a0e 0%, #4a0404 40%, #800e13 100%);
+  min-height: 100vh;
+  color: #ffb3c1;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar - Passionate Red */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #2d0a0e;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff4d6d, #c9184a);
+  border-radius: 3px;
+}
+
+/* Glassmorphism utility - Dark Love variant */
+.glass {
+  background: rgba(20, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 77, 109, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Gradient text utility - Vibrant Red */
+.gradient-text {
+  background: linear-gradient(135deg, #ff4d6d, #ff0a54, #ff758d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient border utility - Red */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #ff0a54, #ff85a1, #c9184a);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Animated background orbs - Crimson */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Heart & Bubble Floating Animation Utilities */
+@keyframes flyUp {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-110vh) translateX(var(--fly-x)) rotate(var(--fly-rotate)); opacity: 0; }
+}
+
+.floating-element {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  z-index: 1;
+  animation: flyUp linear infinite;
+}
+
+/* Bubble effect */
+.bubble {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* File input styling - Passion Red */
+input[type='file']::file-selector-button {
+  background: linear-gradient(135deg, #ff0a54, #c9184a);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+input[type='file']::file-selector-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 10, 84, 0.4);
+}
